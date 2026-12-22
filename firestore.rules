@@ -1,0 +1,45 @@
+rules_version = '2';
+// Crack NTRCA — Firestore নিরাপত্তা নিয়ম
+// নিচের ইমেইলটি আপনার অ্যাডমিন Google ইমেইল দিয়ে বদলান (config.js-এর admins-এর সাথে মিল রেখে)।
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['shanto242420@gmail.com'];
+    }
+
+    // সবাই পড়তে পারবে, শুধু অ্যাডমিন লিখতে পারবে
+    match /questions/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /notices/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /materials/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /tests/{id}     { allow read: if true; allow write: if isAdmin(); }
+    match /routines/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /team/{id}      { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id}  { allow read: if true; allow write: if isAdmin(); }
+
+    // টিমে যোগদানের আবেদন: যে কেউ পাঠাতে পারবে, শুধু অ্যাডমিন দেখবে
+    match /applications/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','phone','role','about','createdAt','t'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.about is string && request.resource.data.about.size() <= 1000;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // শিক্ষার্থী: নিজের প্রোফাইল নিজে বানাবে (প্রিমিয়াম ছাড়া), প্রিমিয়াম শুধু অ্যাডমিন দেবে
+    match /users/{uid} {
+      allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+      allow create: if (request.auth != null && request.auth.uid == uid && request.resource.data.premium == false) || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // bKash পেমেন্ট: শিক্ষার্থী নিজের পেমেন্ট জমা দেবে ও দেখবে, অনুমোদন শুধু অ্যাডমিন
+    match /payments/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+  }
+}

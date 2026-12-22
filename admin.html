@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e6e7e">
+<meta name="robots" content="noindex,nofollow">
+<title>অ্যাডমিন প্যানেল · Crack NTRCA</title>
+<meta name="claude:search" content="Admin panel for the Crack NTRCA exam-prep website. After signing in, the admin adds, edits and deletes questions (with CSV import and export), announcements, study notes, model tests and team members, reviews team applications, approves bKash premium payments, builds routine tests (pick past or bank questions, write new questions, generate full 100-question model tests and order the schedule), manages students and edits site settings. Clean white layout with a green sidebar menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{padding-bottom:24px}
+.awrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header .awrap{display:flex;align-items:center;gap:10px;min-height:64px}
+#who{font-size:13px;color:var(--mute);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gate{max-width:440px;margin:60px auto;padding:28px;text-align:center}.gate h2{font-size:24px;margin-bottom:6px}.gate p{margin:6px 0 18px}
+.adm{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start;margin-top:20px}
+.side{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px}
+.side button{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;text-align:start;font-weight:600;color:var(--mute);transition:background .2s,color .2s}
+.side button:hover{background:var(--soft);color:var(--ink)}
+.side button[aria-pressed=true]{background:var(--deep);color:#fff}
+.cnt{font-size:12px;font-weight:600;opacity:.8}
+@media(max-width:860px){.adm{grid-template-columns:minmax(0,1fr);gap:12px}.side{position:sticky;top:64px;z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding:8px 0;scrollbar-width:none}.side button{flex:none;gap:8px}}
+.ah{font-size:clamp(21px,3vw,25px);margin-bottom:16px}.ah .muted{font-size:.6em;font-weight:500}
+.ah2{font-size:18px;margin:24px 0 10px}
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.ahead .ah{margin:0}
+.qa{display:flex;gap:8px;flex-wrap:wrap}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{display:flex!important;flex-direction:column;gap:2px;padding:18px}.stat b{font-size:32px;line-height:1.1}.stat span{font-weight:600}.stat small{color:var(--mute);font-size:13px}
+.alert{display:flex!important;justify-content:space-between;align-items:center;padding:16px 18px;margin-bottom:14px;background:#ff6f5922;border-color:#ff6f5988}
+.brow{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.brow:last-child{border:0}.brow .meter{margin:0}.brow b{text-align:end}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+.filt select{min-height:46px;padding:0 12px;border-radius:13px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:15px;color:inherit}
+.arow{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;margin-bottom:8px}
+.arow .grow{display:flex;flex-direction:column;gap:3px}.arow b{font-weight:600;line-height:1.4}
+.arow .acts{display:flex;gap:6px;flex:none;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.del.sure{background:var(--bad);color:#fff}
+@media(max-width:560px){.arow{flex-direction:column}.arow .acts{justify-content:flex-start}}
+.aform textarea{min-height:70px}
+.chk{display:flex!important;gap:10px;align-items:center;font-weight:500!important;margin-top:16px!important;cursor:pointer}.chk input{width:20px!important;min-height:0!important;height:20px;accent-color:#0e6e7e}
+.ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.oin{display:flex;align-items:center;gap:8px}.oin span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--soft);font-weight:700;flex:none}
+.ans{display:flex;gap:8px}.ans label{margin:0!important}.ans input{position:absolute;opacity:0}
+.ans span{display:grid;place-items:center;width:52px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;transition:all .2s}
+.ans input:checked+span{background:var(--ok);border-color:var(--ok);color:#fff}.ans input:focus-visible+span{outline:3px solid var(--gold)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:600px){.cgrid,.cgrid2,.ogrid{grid-template-columns:minmax(0,1fr)}}
+.mono{font-family:ui-monospace,monospace;letter-spacing:.03em}
+.rbadd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rbl{max-height:520px;overflow:auto;border-top:1px solid var(--line)}.rbi,.rsi{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}.rbi:last-child,.rsi:last-child{border:0}
+.rbi .grow,.rsi .grow{display:flex;flex-direction:column;gap:2px}.rbi b,.rsi b{font-weight:600;line-height:1.4;font-size:15px}
+.rsl{padding:6px 14px;max-height:560px;overflow:auto}.rsn{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:13px;flex:none}
+.rsi .acts{display:flex;gap:4px;flex:none}.rsi .acts .btn{min-height:34px;padding:0 10px}
+.rmeta{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 14px}.rmeta>div:last-child{grid-column:1/-1}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 12px}.fgrid label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}.fgrid input{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.tabs.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.rmeta{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.rsi{flex-wrap:wrap}}
+.side{gap:3px}.side .sg{display:block;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding:14px 14px 4px}
+.side .si{display:inline-flex;align-items:center;gap:10px}.side button{min-height:42px}
+@media(max-width:860px){.side .sg{display:none}}
+.sgrid.s4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.sgrid.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{position:relative;overflow:hidden;text-align:start;border-radius:18px;padding:14px!important}.stat b{font-size:24px!important}.stat .sic,.qact .sic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));margin-bottom:8px;flex:none}
+.c1{--a:#0ea5b7;--b:#0d6170}.c2{--a:#ff7a5c;--b:#e0482f}.c3{--a:#8b6cff;--b:#5b3fd6}.c4{--a:#f5a524;--b:#c7770a}.c5{--a:#3b8cff;--b:#1f5fd1}
+.stat:hover,.qact:hover{border-color:var(--a);box-shadow:0 16px 30px -22px var(--a)}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:900px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.qgrid,.sgrid.s4{grid-template-columns:1fr}}
+.qact{display:flex!important;align-items:center;gap:12px;padding:14px 16px;text-align:start;border-radius:18px}.qact .sic{margin:0}.qact b{display:block;font-size:16px}.qact small{color:var(--mute);font-size:13px}
+.qact .pl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;color:var(--a)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}@media(max-width:1000px){.bgrid{grid-template-columns:1fr}}
+.bpv{position:relative;overflow:hidden;padding:24px;border-radius:22px;color:#fff;min-height:180px}.bpv b{display:block;font-size:22px;line-height:1.3;margin:10px 0 6px;max-width:70%}.bpv p{margin:0 0 14px;opacity:.9;max-width:70%}
+.bpv .bb{display:inline-block;padding:3px 12px;border-radius:999px;background:#ffffff2a;font-size:13px;font-weight:600}.bpv .b1,.bpv .b2{display:inline-block;padding:8px 16px;border-radius:12px;font-weight:700;margin-inline-end:8px;font-size:14px}.bpv .b1{background:#fff;color:#0a4f5a}.bpv .b2{border:1.5px solid #ffffff88}
+.bpv img{position:absolute;right:14px;bottom:14px;width:26%;max-height:70%;object-fit:contain;border-radius:12px}
+.t-teal{background:linear-gradient(130deg,#0ea5b7,#0d6170 55%,#083c45)}.t-violet{background:linear-gradient(130deg,#8b6cff,#5b3fd6 55%,#2e1f7a)}.t-sunset{background:linear-gradient(130deg,#ff9c85,#ff6f59 45%,#b8324a)}.t-ocean{background:linear-gradient(130deg,#3b8cff,#1f5fd1 55%,#0c2f74)}
+.ptxt{font-family:ui-monospace,Menlo,monospace,"Hind Siliguri";font-size:14px;line-height:1.6}.mprev{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.stat b{color:var(--ink)!important}
+</style>
+</head>
+<body>
+<header><div class="awrap">
+<a class="logo" href="index.html"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0e6e7e"/><path d="M8 14l10-5 10 5-10 5z" fill="#ff6f59"/><path d="M12 16.5v4.5c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-4.5" fill="none" stroke="#fff" stroke-width="2"/></svg><span><b>Crack <span>NTRCA</span></b><small>অ্যাডমিন প্যানেল</small></span></a>
+<span id="who"></span><a class="btn soft sm" href="index.html">সাইট</a><button class="btn soft sm" id="out" hidden>লগআউট</button>
+</div></header>
+<main class="awrap" id="app"><p class="muted" style="margin-top:40px;text-align:center">লোড হচ্ছে…</p></main>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt"><div class="sheet"><div class="sh"><h3 id="ovt"></h3><span class="tm" id="tm" hidden></span><button class="x" id="ovx" aria-label="বন্ধ করুন"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sb" id="ovb"></div><div class="sf" id="ovf"></div></div></div>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
