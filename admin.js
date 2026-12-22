@@ -1,4 +1,4 @@
-{
+(()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const num=s=>String(s??'').trim()===''?null:+String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
@@ -311,4 +311,4 @@ const rd=$('#rd');if(rd)rd.onclick=()=>{if(!rd.classList.contains('sure')){rd.cl
 const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h;
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k!==tab&&TABS.some(t=>t[0]===k)&&$('#side')){tab=k;$$('#side button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===tab));show()}});
 start();
-}
+})();
