@@ -1,4 +1,4 @@
-{
+(()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const page=document.body.dataset.page;
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -325,4 +325,4 @@ if(!/^[0-9০-৯+\s]{11,}$/.test(p)||t.length<6){$('#pe').textContent='সঠ�
 try{await CNT.save('payments',{uid:u.uid,email:u.email||'',name:u.name||'',phone:p,trx:t,amount:meta.price||'',status:'pending',createdAt:Date.now()});toast('জমা হয়েছে');pay()}catch(err){$('#pe').textContent='জমা দেওয়া যায়নি, আবার চেষ্টা করুন।'}}}
 pay()}
 })();
-}
+})();
